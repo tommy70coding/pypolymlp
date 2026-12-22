@@ -223,11 +223,13 @@ class StructureGenerator:
         axis_ratio = pow(vol_ratio, 1.0 / 3.0)
 
         axis_add = (np.random.rand(3, 3) * 2.0 - 1) * disp
+        axis=cell.axis * axis_ratio + axis_add
+        
         positions_add = (np.random.rand(3, total_n_atoms) * 2.0 - 1) * disp
-        positions_add = cell.axis_inv @ positions_add
-
+        positions_add = np.linalg.inv(axis) @ positions_add
+        
         str_rand = PolymlpStructure(
-            axis=cell.axis * axis_ratio + axis_add,
+            axis=axis,
             positions=cell.positions + positions_add,
             n_atoms=cell.n_atoms,
             elements=cell.elements,
