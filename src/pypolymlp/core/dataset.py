@@ -566,13 +566,13 @@ def set_datasets_from_multiple_filesets(
 
 def set_datasets_from_multiple_filesets_with_custom_weights(
     params: PolymlpParams,
-    train_files_and_weights: [list[tuple[list[str], float]]]
-    test_files_and_weights: [list[tuple[list[str], float]]]
+    train_files_and_weights: [list[tuple[list[str], float]]],
+    test_files_and_weights: [list[tuple[list[str], float]]],
     verbose: bool = True
 ):
-    #
+    
 
-    train, test = []
+    train, test = [], []
     for i, files_and_weights in enumerate(test_files_and_weights):
         test.append(
             Dataset(
