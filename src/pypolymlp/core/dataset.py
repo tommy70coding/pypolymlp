@@ -564,6 +564,46 @@ def set_datasets_from_multiple_filesets(
     return train, test
 
 
+def set_datasets_from_multiple_filesets_with_custom_weights(
+    params: PolymlpParams,
+    train_files_and_weights: [list[tuple[list[str], float]]]
+    test_files_and_weights: [list[tuple[list[str], float]]]
+    verbose: bool = True
+):
+    #
+
+    train, test = []
+    for i, files_and_weights in enumerate(test_files_and_weights):
+        test.append(
+            Dataset(
+                name="data" + str(i + 1),
+                dataset_type=params.dataset_type,
+                files=sorted(files_and_weights[0]),
+                include_force=params.include_force,
+                include_stress=params.include_stress,
+                weight=files_and_weights[1],
+                verbose=verbose,                
+            )
+        )
+    for i, files_and_weights in enumerate(train_files_and_weights):
+        train.append(
+            Dataset(
+                name="data" + str(i + 1),
+                dataset_type=params.dataset_type,
+                files=sorted(files_and_weights[0]),
+                include_force=params.include_force,
+                include_stress=params.include_stress,
+                weight=files_and_weights[1],
+                verbose=verbose,                
+            )
+        )
+    train = DatasetList(train)
+    test = DatasetList(test)
+    train.parse_files(params)
+    test.parse_files(params)
+    return train, test
+
+
 def set_datasets_from_single_fileset(
     params: PolymlpParams,
     files: Optional[Union[list[str], str]] = None,
