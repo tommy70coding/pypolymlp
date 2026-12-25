@@ -574,6 +574,8 @@ def set_datasets_from_multiple_filesets_with_custom_weights(
 
     train, test = [], []
     for i, files_and_weights in enumerate(test_files_and_weights):
+        if verbose:
+            print(files_and_weights)
         test.append(
             Dataset(
                 name="data" + str(i + 1),
@@ -586,6 +588,8 @@ def set_datasets_from_multiple_filesets_with_custom_weights(
             )
         )
     for i, files_and_weights in enumerate(train_files_and_weights):
+        if verbose:
+            print(files_and_weights)
         train.append(
             Dataset(
                 name="data" + str(i + 1),
